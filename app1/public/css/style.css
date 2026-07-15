@@ -1,0 +1,164 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f2f4f7;
+    color: #2b2f36;
+}
+
+.navbar {
+    background-color: #1d63e0;
+    color: #ffffff;
+    padding: 16px 24px;
+}
+
+.navbar h1 {
+    margin: 0;
+    font-size: 20px;
+}
+
+.container {
+    max-width: 900px;
+    margin: 24px auto;
+    padding: 0 16px;
+}
+
+.card {
+    background-color: #ffffff;
+    border: 1px solid #e2e6ea;
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.card h2 {
+    margin-top: 0;
+    font-size: 18px;
+    color: #1d63e0;
+}
+
+.form-inline {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.form-inline input,
+.form-inline select {
+    flex: 1;
+    min-width: 140px;
+    padding: 8px 10px;
+    border: 1px solid #cfd6dd;
+    border-radius: 4px;
+}
+
+.form-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    max-width: 400px;
+}
+
+.form-stack input,
+.form-stack select {
+    padding: 8px 10px;
+    border: 1px solid #cfd6dd;
+    border-radius: 4px;
+    margin-bottom: 10px;
+}
+
+.form-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 8px;
+}
+
+.btn {
+    display: inline-block;
+    background-color: #e9ecef;
+    color: #2b2f36;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 4px;
+    cursor: pointer;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.btn-primary {
+    background-color: #1d63e0;
+    color: #ffffff;
+}
+
+.btn-small {
+    padding: 5px 10px;
+    font-size: 13px;
+}
+
+.btn-danger {
+    background-color: #e0433d;
+    color: #ffffff;
+}
+
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+}
+
+.table th,
+.table td {
+    text-align: left;
+    padding: 10px;
+    border-bottom: 1px solid #e2e6ea;
+    font-size: 14px;
+}
+
+.table th {
+    background-color: #f2f4f7;
+    color: #4a5361;
+}
+
+.badge {
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 12px;
+    color: #ffffff;
+}
+
+.badge-green {
+    background-color: #2e9e5b;
+}
+
+.badge-red {
+    background-color: #b0b6bd;
+}
+
+.aksi {
+    display: flex;
+    gap: 6px;
+}
+
+.alert {
+    background-color: #fdecea;
+    color: #b3261e;
+    padding: 10px;
+    border-radius: 4px;
+}
+
+.empty {
+    text-align: center;
+    color: #8a94a3;
+}
+
+@media (max-width: 600px) {
+    .form-inline {
+        flex-direction: column;
+    }
+    .aksi {
+        flex-direction: column;
+    }
+}

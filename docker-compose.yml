@@ -1,0 +1,26 @@
+services:
+  app1:
+    build: ./app1
+    container_name: warung-admin
+    restart: unless-stopped
+    ports:
+      - "3001:3001"
+    env_file:
+      - ./app1/.env
+    networks:
+      - warung-net
+
+  app2:
+    build: ./app2
+    container_name: warung-order
+    restart: unless-stopped
+    ports:
+      - "3002:3002"
+    env_file:
+      - ./app2/.env
+    networks:
+      - warung-net
+
+networks:
+  warung-net:
+    driver: bridge

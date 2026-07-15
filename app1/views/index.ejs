@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Warung Admin</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <h1>Warung Admin</h1>
+    </nav>
+
+    <main class="container">
+        <% if (error) { %>
+            <p class="alert"><%= error %></p>
+        <% } %>
+
+        <section class="card">
+            <h2>Tambah Menu</h2>
+            <form action="/menus" method="POST" class="form-inline">
+                <input type="text" name="nama_menu" placeholder="Nama menu" required>
+                <input type="number" name="harga" placeholder="Harga" min="0" required>
+                <select name="status" required>
+                    <option value="Tersedia">Tersedia</option>
+                    <option value="Habis">Habis</option>
+                </select>
+                <button type="submit" class="btn btn-primary">Tambah</button>
+            </form>
+        </section>
+
+        <section class="card">
+            <h2>Daftar Menu</h2>
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Nama</th>
+                        <th>Harga</th>
+                        <th>Status</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% if (menus.length === 0) { %>
+                        <tr><td colspan="4" class="empty">Belum ada menu.</td></tr>
+                    <% } %>
+                    <% menus.forEach(menu => { %>
+                        <tr>
+                            <td><%= menu.nama_menu %></td>
+                            <td>Rp <%= Number(menu.harga).toLocaleString('id-ID') %></td>
+                            <td>
+                                <span class="badge <%= menu.status === 'Tersedia' ? 'badge-green' : 'badge-red' %>">
+                                    <%= menu.status %>
+                                </span>
+                            </td>
+                            <td class="aksi">
+                                <a href="/menus/<%= menu.id %>/edit" class="btn btn-small">Edit</a>
+                                <form action="/menus/<%= menu.id %>/delete" method="POST" style="display:inline;"
+                                      onsubmit="return confirm('Hapus menu ini?');">
+                                    <button type="submit" class="btn btn-small btn-danger">Hapus</button>
+                                </form>
+                            </td>
+                        </tr>
+                    <% }) %>
+                </tbody>
+            </table>
+        </section>
+    </main>
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daftar Pesanan - Warung Order</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <h1>Warung Order</h1>
+        <a href="/" class="nav-link">Menu</a>
+    </nav>
+
+    <main class="container">
+        <% if (error) { %>
+            <p class="alert"><%= error %></p>
+        <% } %>
+
+        <section class="card">
+            <h2>Daftar Pesanan</h2>
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Menu</th>
+                        <th>Qty</th>
+                        <th>Status</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% if (orders.length === 0) { %>
+                        <tr><td colspan="4" class="empty">Belum ada pesanan.</td></tr>
+                    <% } %>
+                    <% orders.forEach(order => { %>
+                        <tr>
+                            <td><%= order.nama_menu %></td>
+                            <td><%= order.qty %></td>
+                            <td>
+                                <span class="badge
+                                    <%= order.status === 'Selesai' ? 'badge-green' :
+                                        order.status === 'Dibatalkan' ? 'badge-red' : 'badge-yellow' %>">
+                                    <%= order.status %>
+                                </span>
+                            </td>
+                            <td class="aksi">
+                                <% if (order.status === 'Diproses') { %>
+                                    <form action="/orders/<%= order.id %>/complete" method="POST" style="display:inline;">
+                                        <button type="submit" class="btn btn-small">Selesai</button>
+                                    </form>
+                                    <form action="/orders/<%= order.id %>/cancel" method="POST" style="display:inline;"
+                                          onsubmit="return confirm('Batalkan pesanan ini?');">
+                                        <button type="submit" class="btn btn-small btn-danger">Batalkan</button>
+                                    </form>
+                                <% } else { %>
+                                    <span class="empty">-</span>
+                                <% } %>
+                            </td>
+                        </tr>
+                    <% }) %>
+                </tbody>
+            </table>
+        </section>
+    </main>
+</body>
+</html>

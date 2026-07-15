@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Warung Order</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <h1>Warung Order</h1>
+        <a href="/orders" class="nav-link">Daftar Pesanan</a>
+    </nav>
+
+    <main class="container">
+        <% if (error) { %>
+            <p class="alert"><%= error %></p>
+        <% } %>
+
+        <section class="card">
+            <h2>Menu Tersedia</h2>
+            <% if (menus.length === 0) { %>
+                <p class="empty">Belum ada menu yang tersedia saat ini.</p>
+            <% } %>
+            <div class="menu-grid">
+                <% menus.forEach(menu => { %>
+                    <div class="menu-item">
+                        <h3><%= menu.nama_menu %></h3>
+                        <p class="harga">Rp <%= Number(menu.harga).toLocaleString('id-ID') %></p>
+                        <form action="/orders" method="POST" class="form-order">
+                            <input type="hidden" name="menu_id" value="<%= menu.id %>">
+                            <label>Qty</label>
+                            <input type="number" name="qty" value="1" min="1" required>
+                            <button type="submit" class="btn btn-primary">Pesan</button>
+                        </form>
+                    </div>
+                <% }) %>
+            </div>
+        </section>
+    </main>
+</body>
+</html>
